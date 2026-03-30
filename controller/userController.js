@@ -1421,13 +1421,23 @@ exports.userLogin = async (req, res, next) => {
     // if (!isValidCaptcha) {
     //   return errorResponse(res, 400, responseMessage.invalid_captcha, responseMessage.invalid_captcha);
     // }
-
+      console.log("email from request:", email);
+console.log("email length:", email.length);
+console.log("collection:", userModel.collection.name);
+      
     const response = await userModel
       .findOne({ email: email })
       .populate([{path: "assigndClients", select: "-spoke -email -mobile -landLine"}, "userRole"])
       .populate(
         {path: "userDashboard", select: "_id dashboard_id components", populate: {path: "components.componentId" , select: " "}}
       );
+
+    console.log("response::",response);
+
+    console.log("Entered password:", password);
+console.log("DB password:", response.password);
+console.log("Compare result:", bcrypt.compareSync(password, response.password));
+      
 
     if (response) {
       if (response.status === "inactive") {
@@ -1457,8 +1467,13 @@ exports.userLogin = async (req, res, next) => {
         });
       }
 
-      const isPasswordValid = await bcrypt.compare(password, response.password);
+      // const isPasswordValid = await bcrypt.compare(password, response.password);
+console.log("entered password:", password);
+console.log("db password:", response.password);
 
+const isPasswordValid = await bcrypt.compare(password, response.password);
+
+console.log("isPasswordValid:", isPasswordValid);
 
       if (!isPasswordValid) {
 

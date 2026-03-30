@@ -44,6 +44,8 @@ class MongoSingleton {
     try {
       await mongoose.connect(MONGOURI, options);
       this.connected = true;
+      console.log("Connected DB:", mongoose.connection.name);
+      console.log("Mongo URI:", process.env.MONGOURI);
       return this.connection;
     } catch (error) {
       console.error("MongoDB connection failed:", error);

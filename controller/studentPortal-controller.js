@@ -952,6 +952,7 @@ exports.uploadFaceCapture = async (req, res) => {
       };
       return sendResponse(res, 200, "Face Captured Successfully", responseData);
     } else {
+      // return sendResponse(res, 200, "Face Captured Successfully", []);
       return errorResponse(res, 400, responseMessage.image_upload_failed, data);
     }
   } catch (error) {

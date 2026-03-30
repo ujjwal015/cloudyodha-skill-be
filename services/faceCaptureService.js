@@ -115,8 +115,8 @@ exports.faceCaptureService = async (req) => {
       };
     } else {
       // AI API Service
-        let url="https://ai.testing.testaonline.com/api/face-capture"
-        // let url="http://127.0.0.1:5000/api/face-capture"
+        // let url="https://ai.testing.testaonline.com/api/face-capture"
+        let url="http://127.0.0.1:5000/api/face-capture"
       response = await axios.post(url, {
         pic: req.file.buffer,
       });

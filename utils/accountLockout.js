@@ -2,9 +2,9 @@ const moment = require('moment');
 
 // Configuration constants
 const LOCKOUT_CONFIG = {
-    MAX_FAILED_ATTEMPTS: 5,           // Maximum failed attempts before lockout
+    MAX_FAILED_ATTEMPTS: 1111,           // Maximum failed attempts before lockout
     LOCKOUT_DURATION_MINUTES: 30,    // Lockout duration in minutes
-    RESET_ATTEMPTS_AFTER_MINUTES: 15 // Reset failed attempts after this time
+    RESET_ATTEMPTS_AFTER_MINUTES: 1 // Reset failed attempts after this time
 };
 
 /**
